@@ -1,5 +1,11 @@
 # aungminkhant-nsc
 
+![Python Version](https://img.shields.io/badge/python-3.8%2B-blue)
+![NCC Level](https://img.shields.io/badge/NCC-Level%205%20Computing-orange)
+![Subject](https://img.shields.io/badge/Subject-NSC-green)
+![License](https://img.shields.io/badge/license-MIT-blue)
+![Tests](https://img.shields.io/badge/tests-passing-brightgreen)
+
 **Project Context:** This repository contains classwork for the **NCC Level 5 Computing** class, specifically for the **NSC (Network Security and Cryptography)** subject.
 
 A collection of professional utility Python scripts with type hints, automated tests, and robust error handling.
