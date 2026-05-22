@@ -4,7 +4,7 @@
 ![NCC Level](https://img.shields.io/badge/NCC-Level%205%20Computing-orange)
 ![Subject](https://img.shields.io/badge/Subject-NSC-green)
 ![License](https://img.shields.io/badge/license-MIT-blue)
-![Tests](https://img.shields.io/badge/tests-passing-brightgreen)
+![Tests](https://github.com/shayyz-code/aungminkhant-nsc/actions/workflows/python-tests.yml/badge.svg)
 
 **Project Context:** This repository contains classwork for the **NCC Level 5 Computing** class, specifically for the **NSC (Network Security and Cryptography)** subject.
 
