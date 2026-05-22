@@ -1,11 +1,43 @@
 import argparse
 import sys
+import json
+import base64
+import os
+
+VOTE_FILE = "votes.amk"
+
+def load_votes(candidates):
+    if not os.path.exists(VOTE_FILE):
+        return {candidate: 0 for candidate in candidates}
+    
+    try:
+        with open(VOTE_FILE, "rb") as f:
+            encoded_data = f.read()
+            decoded_data = base64.b64decode(encoded_data).decode('utf-8')
+            saved_votes = json.loads(decoded_data)
+            # Ensure all current candidates are present
+            for candidate in candidates:
+                if candidate not in saved_votes:
+                    saved_votes[candidate] = 0
+            return saved_votes
+    except Exception as e:
+        print(f"Warning: Could not load existing votes ({e}). Starting fresh.")
+        return {candidate: 0 for candidate in candidates}
+
+def save_votes(votes):
+    try:
+        data_str = json.dumps(votes)
+        encoded_data = base64.b64encode(data_str.encode('utf-8'))
+        with open(VOTE_FILE, "wb") as f:
+            f.write(encoded_data)
+    except Exception as e:
+        print(f"Error saving votes: {e}")
 
 def voting_system():
     candidates = ["Aung Min Khant", "Ralph Lauren", "Shayy"]
-    votes = {candidate: 0 for candidate in candidates}
+    votes = load_votes(candidates)
     
-    print("Welcome to the Simple Voting System!")
+    print("Welcome to the Persistent Voting System!")
     print(f"Candidates: {', '.join(candidates)}")
     
     while True:
@@ -31,6 +63,7 @@ def voting_system():
                 if choice_input.isdigit() and 1 <= int(choice_input) <= len(candidates):
                     chosen_candidate = candidates[int(choice_input) - 1]
                     votes[chosen_candidate] += 1
+                    save_votes(votes)
                     print(f"Thank you, {name}! Your vote for {chosen_candidate} has been recorded.")
                 else:
                     print("Invalid choice. Vote not recorded.")
@@ -42,12 +75,9 @@ def voting_system():
         except Exception as e:
             print(f"An error occurred: {e}")
 
-    print("\n--- Voting Results ---")
+    print("\n--- Current Voting Results ---")
     for candidate, count in votes.items():
         print(f"{candidate}: {count} votes")
 
 if __name__ == "__main__":
-    # If arguments are provided, we could implement a non-interactive mode,
-    # but for a voting system, interactive input is often more intuitive.
-    # For now, we'll run the interactive loop.
     voting_system()

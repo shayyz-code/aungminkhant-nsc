@@ -43,7 +43,7 @@ python3 even_odd.py 1 2 10 15
 ```
 
 ### 4. Simple Voting System (`voting_system.py`)
-An interactive script that allows users to vote for candidates if they are 18 years or older.
+An interactive script that allows users to vote for candidates if they are 18 years or older. Votes are persisted in a base64-encoded file named `votes.amk`.
 
 **Usage:**
 ```bash
