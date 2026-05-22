@@ -1,6 +1,6 @@
 # aungminkhant-nsc
 
-A collection of utility Python scripts.
+A collection of professional utility Python scripts with type hints, automated tests, and robust error handling.
 
 ## Scripts and Usage
 
@@ -11,18 +11,17 @@ Calculates the factorial of a given integer.
 ```bash
 python3 factorial.py <number>
 ```
-Example:
-```bash
-python3 factorial.py 5
-# Output: The factorial of 5 is 120
-```
 
 ### 2. Divisible Numbers Finder (`divisible_numbers.py`)
-Lists numbers between 1 and 100 that are divisible by 3, 6, and 7 individually, as well as those divisible by all three.
+Finds numbers in a range divisible by multiple divisors.
 
 **Usage:**
 ```bash
-python3 divisible_numbers.py
+python3 divisible_numbers.py [--start START] [--end END] [divisors ...]
+```
+Example:
+```bash
+python3 divisible_numbers.py --start 1 --end 50 5 10
 ```
 
 ### 3. Even or Odd Checker (`even_odd.py`)
@@ -32,29 +31,32 @@ Checks if one or more numbers are even or odd.
 ```bash
 python3 even_odd.py <number1> [number2 ...]
 ```
-Example:
-```bash
-python3 even_odd.py 1 2 10 15
-# Output:
-# 1 is odd.
-# 2 is even.
-# 10 is even.
-# 15 is odd.
-```
 
-### 5. Square Numbers Printer (`square_numbers.py`)
-Outputs square numbers from 2 to 100 using a loop.
+### 4. Simple Voting System (`voting_system.py`)
+An interactive voting script with age validation and persistent, encoded storage.
+- **Persistence:** Votes are saved in `votes.amk`.
+- **Security:** Includes a SHA-256 integrity check to detect data tampering.
 
 **Usage:**
 ```bash
-python3 square_numbers.py
+python3 voting_system.py
 ```
-Example:
+
+### 5. Square Numbers Printer (`square_numbers.py`)
+Outputs square numbers in a specified range.
+
+**Usage:**
 ```bash
-python3 square_numbers.py
-# Output:
-# 2^2 = 4
-# 3^2 = 9
-# ...
-# 100^2 = 10000
+python3 square_numbers.py [--start START] [--end END]
+```
+
+## Development
+
+### Type Hints
+All scripts are fully type-hinted for better maintainability and IDE support.
+
+### Automated Testing
+The project includes a suite of unit tests. To run them:
+```bash
+python3 -m unittest discover tests
 ```
