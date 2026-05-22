@@ -1,6 +1,8 @@
 import argparse
 
-def get_divisible_by(n, start, end):
+from typing import List
+
+def get_divisible_by(n: int, start: int, end: int) -> List[int]:
     return [num for num in range(start, end + 1) if num % n == 0]
 
 if __name__ == "__main__":

@@ -6,7 +6,9 @@ import os
 
 VOTE_FILE = "votes.amk"
 
-def load_votes(candidates):
+from typing import List, Dict
+
+def load_votes(candidates: List[str]) -> Dict[str, int]:
     if not os.path.exists(VOTE_FILE):
         return {candidate: 0 for candidate in candidates}
     
@@ -14,7 +16,7 @@ def load_votes(candidates):
         with open(VOTE_FILE, "rb") as f:
             encoded_data = f.read()
             decoded_data = base64.b64decode(encoded_data).decode('utf-8')
-            saved_votes = json.loads(decoded_data)
+            saved_votes: Dict[str, int] = json.loads(decoded_data)
             # Ensure all current candidates are present
             for candidate in candidates:
                 if candidate not in saved_votes:
@@ -24,7 +26,7 @@ def load_votes(candidates):
         print(f"Warning: Could not load existing votes ({e}). Starting fresh.")
         return {candidate: 0 for candidate in candidates}
 
-def save_votes(votes):
+def save_votes(votes: Dict[str, int]) -> None:
     try:
         data_str = json.dumps(votes)
         encoded_data = base64.b64encode(data_str.encode('utf-8'))
@@ -33,7 +35,7 @@ def save_votes(votes):
     except Exception as e:
         print(f"Error saving votes: {e}")
 
-def voting_system():
+def voting_system() -> None:
     candidates = ["Aung Min Khant", "Ralph Lauren", "Shayy"]
     votes = load_votes(candidates)
     

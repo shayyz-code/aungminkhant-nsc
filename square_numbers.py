@@ -1,6 +1,6 @@
 import argparse
 
-def print_squares(start, end):
+def print_squares(start: int, end: int) -> None:
     print(f"Square numbers from {start} to {end}:")
     for num in range(start, end + 1):
         print(f"{num}^2 = {num**2}")

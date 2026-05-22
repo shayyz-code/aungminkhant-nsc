@@ -1,6 +1,8 @@
 import argparse
 
-def factorial(n):
+from typing import Optional
+
+def factorial(n: int) -> Optional[int]:
     if n < 0:
         return None
     elif n == 0:

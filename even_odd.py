@@ -1,6 +1,6 @@
 import argparse
 
-def check_even_odd(n):
+def check_even_odd(n: int) -> str:
     if n % 2 == 0:
         return "even"
     else:
