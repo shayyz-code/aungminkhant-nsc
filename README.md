@@ -42,11 +42,19 @@ python3 even_odd.py 1 2 10 15
 # 15 is odd.
 ```
 
-### 4. Simple Voting System (`voting_system.py`)
-An interactive script that allows users to vote for candidates if they are 18 years or older. Votes are persisted in a base64-encoded file named `votes.amk`.
+### 5. Square Numbers Printer (`square_numbers.py`)
+Outputs square numbers from 2 to 100 using a loop.
 
 **Usage:**
 ```bash
-python3 voting_system.py
+python3 square_numbers.py
 ```
-Follow the interactive prompts to enter your name, age, and choice of candidate. Type `exit` to finish and see the results.
+Example:
+```bash
+python3 square_numbers.py
+# Output:
+# 2^2 = 4
+# 3^2 = 9
+# ...
+# 100^2 = 10000
+```
