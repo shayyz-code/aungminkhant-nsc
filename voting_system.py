@@ -2,7 +2,7 @@ import argparse
 import sys
 
 def voting_system():
-    candidates = ["Alice", "Bob", "Charlie"]
+    candidates = ["Aung Min Khant", "Ralph Lauren", "Shayy"]
     votes = {candidate: 0 for candidate in candidates}
     
     print("Welcome to the Simple Voting System!")
