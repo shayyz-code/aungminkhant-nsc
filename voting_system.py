@@ -4,6 +4,8 @@ import json
 import base64
 import os
 
+import hashlib
+
 VOTE_FILE = "votes.amk"
 
 from typing import List, Dict
@@ -16,7 +18,21 @@ def load_votes(candidates: List[str]) -> Dict[str, int]:
         with open(VOTE_FILE, "rb") as f:
             encoded_data = f.read()
             decoded_data = base64.b64decode(encoded_data).decode('utf-8')
-            saved_votes: Dict[str, int] = json.loads(decoded_data)
+            full_data = json.loads(decoded_data)
+            
+            # Backward compatibility for old format (just dict)
+            if isinstance(full_data, dict) and "votes" not in full_data:
+                saved_votes = full_data
+            else:
+                saved_votes = full_data["votes"]
+                checksum = full_data.get("checksum")
+                
+                # Verify checksum if it exists
+                if checksum:
+                    actual_checksum = hashlib.sha256(json.dumps(saved_votes, sort_keys=True).encode('utf-8')).hexdigest()
+                    if checksum != actual_checksum:
+                        print("\n[SECURITY WARNING]: Vote data integrity check failed! Data may have been tampered with.")
+            
             # Ensure all current candidates are present
             for candidate in candidates:
                 if candidate not in saved_votes:
@@ -28,8 +44,11 @@ def load_votes(candidates: List[str]) -> Dict[str, int]:
 
 def save_votes(votes: Dict[str, int]) -> None:
     try:
-        data_str = json.dumps(votes)
-        encoded_data = base64.b64encode(data_str.encode('utf-8'))
+        data_str = json.dumps(votes, sort_keys=True)
+        checksum = hashlib.sha256(data_str.encode('utf-8')).hexdigest()
+        full_data = {"votes": votes, "checksum": checksum}
+        
+        encoded_data = base64.b64encode(json.dumps(full_data).encode('utf-8'))
         with open(VOTE_FILE, "wb") as f:
             f.write(encoded_data)
     except Exception as e:
