@@ -1,17 +1,29 @@
+import argparse
+
 def get_divisible_by(n, start, end):
     return [num for num in range(start, end + 1) if num % n == 0]
 
 if __name__ == "__main__":
-    start, end = 1, 100
+    parser = argparse.ArgumentParser(description="Find numbers in a range divisible by multiple divisors.")
+    parser.add_argument("--start", type=int, default=1, help="Start of range (default: 1)")
+    parser.add_argument("--end", type=int, default=100, help="End of range (default: 100)")
+    parser.add_argument("divisors", type=int, nargs="*", default=[3, 6, 7], help="Divisors to check (default: 3 6 7)")
     
-    div_by_3 = get_divisible_by(3, start, end)
-    div_by_6 = get_divisible_by(6, start, end)
-    div_by_7 = get_divisible_by(7, start, end)
-    
-    div_by_all = [num for num in div_by_3 if num in div_by_6 and num in div_by_7]
+    args = parser.parse_args()
+    start, end = args.start, args.end
+    divisors = args.divisors
 
-    print(f"Numbers between {start} and {end}:")
-    print(f"Divisible by 3: {div_by_3}")
-    print(f"\nDivisible by 6: {div_by_6}")
-    print(f"\nDivisible by 7: {div_by_7}")
-    print(f"\nDivisible by 3, 6, AND 7: {div_by_all}")
+    print(f"Checking numbers between {start} and {end} for divisors: {divisors}")
+    
+    results = {}
+    for d in divisors:
+        results[d] = get_divisible_by(d, start, end)
+        print(f"Divisible by {d}: {results[d]}")
+    
+    if divisors:
+        # Find intersection
+        common = set(results[divisors[0]])
+        for d in divisors[1:]:
+            common &= set(results[d])
+        
+        print(f"\nDivisible by ALL {divisors}: {sorted(list(common))}")
