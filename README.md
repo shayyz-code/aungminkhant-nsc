@@ -41,3 +41,12 @@ python3 even_odd.py 1 2 10 15
 # 10 is even.
 # 15 is odd.
 ```
+
+### 4. Simple Voting System (`voting_system.py`)
+An interactive script that allows users to vote for candidates if they are 18 years or older.
+
+**Usage:**
+```bash
+python3 voting_system.py
+```
+Follow the interactive prompts to enter your name, age, and choice of candidate. Type `exit` to finish and see the results.
